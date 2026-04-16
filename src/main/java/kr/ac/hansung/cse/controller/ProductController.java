@@ -61,14 +61,12 @@ public class ProductController {
     ) {
         List<Product> products;
         if (keyword != null && !keyword.isBlank()) {
-            System.out.println("keyword" + keyword);
             products = productService.searchByName(keyword);
         } else if (categoryId != null) {
             products = productService.searchByCategory(categoryId);
         } else {
             products = productService.getAllProducts();
         }
-        System.out.println("products: " + products);
 
         model.addAttribute("products", products);
         // 카테고리 드롭다운 목록 + 현재 검색 조건 유지
