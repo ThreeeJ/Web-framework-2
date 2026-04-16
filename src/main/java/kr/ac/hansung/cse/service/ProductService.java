@@ -87,6 +87,12 @@ public class ProductService {
         return productRepository.findById(id);
     }
 
+    /** 키워드가 포함된 상품 조회 */
+    public List<Product> searchByName(String keyword) { return productRepository.findByNameContaining(keyword); }
+
+    /** 해당 카테고리 상품 조회 */
+    public List<Product> searchByCategory(Long categoryId) { return productRepository.findByCategoryId(categoryId); }
+
     /**
      * 새 상품 등록
      *
